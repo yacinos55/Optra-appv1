@@ -1,0 +1,18 @@
+# Render Blueprint (optional). DEPLOY.md walks through the manual dashboard
+# route, which needs no Blueprint; this file is the same configuration as code.
+services:
+  - type: web
+    name: optra-backend
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      # OR-Tools 9.11 targets Python <= 3.12, so don't let Render default to a newer Python.
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      # Set to your Vercel URL after the frontend is deployed (see DEPLOY.md step 4).
+      - key: CORS_ORIGINS
+        sync: false

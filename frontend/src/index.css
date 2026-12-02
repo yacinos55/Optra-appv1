@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* shadcn/ui semantic tokens, mapped onto the OPTRA control-room palette.
+     (HSL triplets; the app is dark-only, matching both modules.) */
+  :root {
+    --background: 206 21% 6%;            /* base-950 */
+    --foreground: 202 21% 93%;           /* base-100 */
+    --card: 207 20% 9%;                  /* base-900 */
+    --card-foreground: 202 21% 93%;
+    --popover: 207 20% 9%;
+    --popover-foreground: 202 21% 93%;
+    --primary: 39 77% 53%;               /* amber */
+    --primary-foreground: 206 21% 6%;
+    --secondary: 208 18% 14%;            /* base-800 */
+    --secondary-foreground: 202 21% 93%;
+    --muted: 208 18% 14%;
+    --muted-foreground: 205 10% 58%;     /* base-400 */
+    --accent: 208 18% 14%;
+    --accent-foreground: 202 21% 93%;
+    --destructive: 15 61% 47%;           /* rust */
+    --destructive-foreground: 202 21% 93%;
+    --border: 208 17% 20%;               /* base-700 */
+    --input: 208 17% 20%;
+    --ring: 39 77% 53%;
+    --radius: 0.5rem;
+    color-scheme: dark;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    background-image:
+      radial-gradient(ellipse 1200px 500px at 20% -10%, rgba(227, 164, 43, 0.07), transparent 60%),
+      radial-gradient(ellipse 900px 500px at 100% 0%, rgba(63, 167, 161, 0.05), transparent 55%);
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    background: rgba(227, 164, 43, 0.35);
+  }
+
+  html {
+    scrollbar-color: #2a333b transparent;
+  }
+
+  /* thin, quiet scrollbars that fit the control-room feel */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #2a333b; border-radius: 999px; }
+  ::-webkit-scrollbar-thumb:hover { background: #3b4750; }
+
+  /* keyboard focus for anything that doesn't define its own ring */
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* from analytics */
+  .mono-num {
+    @apply font-mono tabular-nums;
+  }
+}
+
+@layer utilities {
+  /* from optimize */
+  .focus-ring {
+    @apply outline-none focus-visible:ring-2 focus-visible:ring-amber/60 focus-visible:ring-offset-2 focus-visible:ring-offset-base-950;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

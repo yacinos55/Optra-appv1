@@ -1,0 +1,3 @@
+# Extra packages for running scripts/smoke_test.py (FastAPI's TestClient needs httpx).
+-r requirements.txt
+httpx>=0.27,<1.0

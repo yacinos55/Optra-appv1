@@ -1,0 +1,27 @@
+# OPTRA unified backend -- merged from optra-optimize + optra-analytics.
+#
+# Install:  pip install -r requirements.txt     (Python 3.12 -- see .python-version)
+
+# --- Web framework (both modules) --------------------------------------------
+# Optimize pinned these exactly; Analytics allowed ranges that include these
+# exact versions, so the pins satisfy both modules (no conflict).
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic==2.10.4
+python-multipart==0.0.20
+
+# --- Optimize module ----------------------------------------------------------
+ortools==9.11.4210
+
+# --- Analytics module ---------------------------------------------------------
+pandas>=2.1,<3.0
+# Analytics allows numpy up to <3.0. Capped at <2.0 here as a precaution so the
+# numpy used by pandas/scikit-learn is the same 1.x ABI generation OR-Tools 9.11
+# was released against. Lift the cap if you have tested OR-Tools with numpy 2.
+numpy>=1.26,<2.0
+scikit-learn>=1.4,<2.0
+openpyxl>=3.1,<4.0
+
+# NOTE: Prophet / statsmodels are intentionally NOT included. The analytics
+# module implements Holt-Winters forecasting directly on numpy/pandas
+# (app/analytics/services/forecasting.py), so it needs neither.
